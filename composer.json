@@ -1,0 +1,51 @@
+{
+    "name": "torck/awazira-pdf",
+    "description": "Awazira.PDF from PHP over FFI: a document builder, AXT templates, text extraction, forms, merging and splitting, encryption and signatures, PDF/A, PDF/UA and e-invoices (ZUGFeRD, Factur-X, XRechnung)",
+    "type": "library",
+    "keywords": [
+        "pdf",
+        "pdf/a",
+        "zugferd",
+        "factur-x",
+        "xrechnung",
+        "e-invoice",
+        "ffi"
+    ],
+    "homepage": "https://awazira.com",
+    "license": "Apache-2.0",
+    "authors": [
+        {
+            "name": "torck",
+            "homepage": "https://torck.io"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-ffi": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Awazira\\Pdf\\": "src/"
+        }
+    },
+    "extra": {
+        "awazira-pdf": {
+            "abi": 1,
+            "wrapper-license": "Apache-2.0",
+            "engine-license": "LicenseRef-Awazira-PDF",
+            "engine-files": "torck/awazira-pdf-native-<platform>"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "version": "1.0.0",
+    "suggest": {
+        "torck/awazira-pdf-native-linux-x64": "The native library for linux-x64. Install the package of your platform.",
+        "torck/awazira-pdf-native-linux-arm64": "The native library for linux-arm64. Install the package of your platform.",
+        "torck/awazira-pdf-native-linux-musl-x64": "The native library for linux-musl-x64. Install the package of your platform.",
+        "torck/awazira-pdf-native-win-x64": "The native library for win-x64. Install the package of your platform.",
+        "torck/awazira-pdf-native-osx-arm64": "The native library for osx-arm64. Install the package of your platform.",
+        "torck/awazira-pdf-native-osx-x64": "The native library for osx-x64. Install the package of your platform."
+    }
+}

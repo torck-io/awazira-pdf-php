@@ -1,0 +1,29 @@
+Awazira.PDF for PHP (torck/awazira-pdf and torck/awazira-pdf-native-<platform>)
+Copyright torck GmbH
+
+Awazira.PDF for PHP has two components under two licences.
+
+1. The PHP wrapper: the package torck/awazira-pdf, with everything in src/,
+   tools/, resources/ and tests/, and its composer.json. It is licensed under the
+   Apache License, Version 2.0 (SPDX: Apache-2.0). The file LICENSE next to this
+   file holds the text of the licence. It is also at
+   https://www.apache.org/licenses/LICENSE-2.0
+
+2. The engine: the native library (libawazira_pdf.so, awazira_pdf.dll or
+   libawazira_pdf.dylib) in the package torck/awazira-pdf-native-<platform>, or
+   in native/ of a local build. It is closed source and is not covered by the Apache
+   License. It is licensed under the Awazira.PDF licence terms, version
+   LT-2026-12-05: the Core Licence (Parts 1, 2, 5, 7, 9.1 and 10) for the free
+   features, and the other parts for the licensed features and for distribution
+   (SPDX: LicenseRef-Awazira-PDF). The binding English text is at
+   https://awazira.com/products/pdf/docs/licence-terms/LT-2026-12-05.txt
+   The package torck/awazira-pdf-native-<platform> holds the engine and the
+   HarfBuzz library (see 3). Its LICENSE file is a short notice of the engine,
+   followed by the full licence terms. It is not the Apache License.
+
+3. The HarfBuzz library: libHarfBuzzSharp.so, libHarfBuzzSharp.dll or
+   libHarfBuzzSharp.dylib, next to the engine in the package
+   torck/awazira-pdf-native-<platform>. It is third-party material from the
+   HarfBuzzSharp.NativeAssets packages, under the MIT licence. The engine loads it
+   only for the HarfBuzz text shaper. The package carries its notice in
+   NOTICE-harfbuzz.txt.
