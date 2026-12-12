@@ -1,17 +1,24 @@
 {
     "name": "torck/awazira-pdf",
-    "description": "Awazira.PDF from PHP over FFI: a document builder, AXT templates, text extraction, forms, merging and splitting, encryption and signatures, PDF/A, PDF/UA and e-invoices (ZUGFeRD, Factur-X, XRechnung)",
+    "description": "Awazira.PDF for PHP over FFI: create, read, edit, sign and validate PDF files and e-invoices (ZUGFeRD, Factur-X, XRechnung). Document builder, AXT templates, text extraction, forms, merging and splitting, encryption and signatures, PDF/A and PDF/UA.",
     "type": "library",
     "keywords": [
         "pdf",
+        "pdf-generation",
+        "pdf-library",
         "pdf-a",
+        "pdf/ua",
+        "pdf-forms",
+        "text-extraction",
+        "merge-pdf",
         "zugferd",
         "factur-x",
         "xrechnung",
         "e-invoice",
+        "digital-signature",
         "ffi"
     ],
-    "homepage": "https://awazira.com",
+    "homepage": "https://awazira.com/products/pdf/docs/languages/php.html",
     "license": "Apache-2.0",
     "authors": [
         {
@@ -19,6 +26,9 @@
             "homepage": "https://torck.io"
         }
     ],
+    "support": {
+        "docs": "https://awazira.com/products/pdf/docs/languages/php.html"
+    },
     "require": {
         "php": ">=8.2",
         "ext-ffi": "*"
@@ -39,7 +49,7 @@
     "config": {
         "sort-packages": true
     },
-    "version": "1.0.0",
+    "version": "1.1.0",
     "suggest": {
         "torck/awazira-pdf-native-linux-x64": "The native library for linux-x64. Install the package of your platform.",
         "torck/awazira-pdf-native-linux-arm64": "The native library for linux-arm64. Install the package of your platform.",

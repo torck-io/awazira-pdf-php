@@ -90,4 +90,81 @@ final class NationalEInvoice
 
         return Native::take($text, $length);
     }
+
+    /**
+     * Builds the KSeF certificate code (KOD II) with a signer of the caller, for a key the library
+     * cannot read, such as a key in a hardware security module (awazira/pdf#2105).
+     *
+     * @param string $requestJson The request of "ksef-certificate-url" with certificate_serial
+     *     instead of pkcs12 and password.
+     * @param string $xml The invoice XML.
+     * @param callable(string): string $sign Gets the bytes of ksefSigningInput and
+     *     returns the signature: RSASSA-PSS with SHA-256, or ECDSA P-256 with SHA-256 in the IEEE
+     *     P1363 format (r and s of 32 bytes each).
+     * @return string The result as JSON: url and hash.
+     * @throws AwaziraPdfException InvalidArgumentException for a wrong member or an empty signature.
+     */
+    public static function ksefCertificateUrl(string $requestJson, string $xml, callable $sign): string
+    {
+        $signature = $sign(self::ksefSigningInput($requestJson, $xml));
+        if (!is_string($signature)) {
+            throw new \TypeError('The signer must return the signature as a string of bytes.');
+        }
+
+        return self::ksefCertificateUrlSigned($requestJson, $xml, $signature);
+    }
+
+    /**
+     * Gets the bytes a signer signs for the KSeF certificate code (KOD II): the UTF-8 bytes of the URL
+     * without "https://" and without the signature (awz_ksef_signing_input). Pass the signature to
+     * ksefCertificateUrlSigned with the same request and XML. Another request or XML there gives a
+     * URL with a signature over other bytes, without an error.
+     *
+     * @param string $requestJson The request, as for ksefCertificateUrl.
+     * @param string $xml The invoice XML.
+     * @return string The bytes to sign.
+     * @throws AwaziraPdfException InvalidArgumentException for a wrong member.
+     */
+    public static function ksefSigningInput(string $requestJson, string $xml): string
+    {
+        $bytes = $xml === '' ? null : Native::bytes($xml);
+        [$block, $length] = Native::outBytes();
+        Native::check(Native::ffi()->awz_ksef_signing_input(
+            Native::text($requestJson),
+            $bytes,
+            strlen($xml),
+            \FFI::addr($block),
+            \FFI::addr($length),
+        ));
+
+        return Native::take($block, $length);
+    }
+
+    /**
+     * Builds the KSeF certificate code (KOD II) with the signature over the bytes of ksefSigningInput
+     * (awz_ksef_certificate_url).
+     *
+     * @param string $requestJson The request, as for ksefSigningInput.
+     * @param string $xml The invoice XML, as for ksefSigningInput.
+     * @param string $signature The signature.
+     * @return string The result as JSON: url and hash.
+     * @throws AwaziraPdfException InvalidArgumentException for a wrong member or an empty signature.
+     */
+    public static function ksefCertificateUrlSigned(string $requestJson, string $xml, string $signature): string
+    {
+        $bytes = $xml === '' ? null : Native::bytes($xml);
+        $signed = $signature === '' ? null : Native::bytes($signature);
+        [$text, $length] = Native::outText();
+        Native::check(Native::ffi()->awz_ksef_certificate_url(
+            Native::text($requestJson),
+            $bytes,
+            strlen($xml),
+            $signed,
+            strlen($signature),
+            \FFI::addr($text),
+            \FFI::addr($length),
+        ));
+
+        return Native::take($text, $length);
+    }
 }

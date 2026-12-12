@@ -977,13 +977,34 @@ final class AwaziraPdf
      * @return string JSON with envelope, valid, violations and either payload (an XML business document
      *     as text) or content (a binary or text payload, with its data in Base64; payload is then left
      *     out), each violation with the rule text in the language.
+     * @param string|null $rulePacksJson Further rule packs as JSON, as for validateEInvoiceXml.
+     * @param string|null $pins Pinned packs such as "peppol=3.1.0": the Peppol release of BR-SBDH-1 to 4.
+     * @param string|null $date The date the packs are selected for, yyyy-MM-dd; null for the issue date.
      * @throws AwaziraPdfException DataException when the XML is no envelope.
      */
-    public static function readPeppolEnvelope(string $xml, ?string $language = null): string
-    {
+    public static function readPeppolEnvelope(
+        string $xml,
+        ?string $language = null,
+        ?string $rulePacksJson = null,
+        ?string $pins = null,
+        ?string $date = null,
+    ): string {
         $data = Native::bytes($xml);
         [$text, $length] = Native::outText();
-        Native::check(Native::ffi()->awz_einvoice_envelope_read($data, strlen($xml), Native::text($language), \FFI::addr($text), \FFI::addr($length)));
+        if ($rulePacksJson === null && $pins === null && $date === null) {
+            Native::check(Native::ffi()->awz_einvoice_envelope_read($data, strlen($xml), Native::text($language), \FFI::addr($text), \FFI::addr($length)));
+        } else {
+            Native::check(Native::ffi()->awz_einvoice_envelope_read_rule_packs(
+                $data,
+                strlen($xml),
+                Native::text($language),
+                Native::text($rulePacksJson),
+                Native::text($pins),
+                Native::text($date),
+                \FFI::addr($text),
+                \FFI::addr($length),
+            ));
+        }
 
         return Native::take($text, $length);
     }
@@ -991,21 +1012,46 @@ final class AwaziraPdf
     /**
      * Checks the envelope JSON against its business document or payload. This is a locked feature.
      *
+     * $rulePacksJson, $pins (such as "peppol=3.1.0") and $date select the Peppol release of
+     * BR-SBDH-1 to 4, as for validateEInvoiceXml.
+     *
      * @return string JSON with valid and violations, each with the rule text in the language.
      */
-    public static function checkPeppolEnvelope(string $envelopeJson, string $payload, ?string $contentJson = null, ?string $language = null): string
-    {
+    public static function checkPeppolEnvelope(
+        string $envelopeJson,
+        string $payload,
+        ?string $contentJson = null,
+        ?string $language = null,
+        ?string $rulePacksJson = null,
+        ?string $pins = null,
+        ?string $date = null,
+    ): string {
         $data = Native::bytes($payload);
         [$text, $length] = Native::outText();
-        Native::check(Native::ffi()->awz_einvoice_envelope_check(
-            Native::text($envelopeJson),
-            $data,
-            strlen($payload),
-            Native::text($contentJson),
-            Native::text($language),
-            \FFI::addr($text),
-            \FFI::addr($length),
-        ));
+        if ($rulePacksJson === null && $pins === null && $date === null) {
+            Native::check(Native::ffi()->awz_einvoice_envelope_check(
+                Native::text($envelopeJson),
+                $data,
+                strlen($payload),
+                Native::text($contentJson),
+                Native::text($language),
+                \FFI::addr($text),
+                \FFI::addr($length),
+            ));
+        } else {
+            Native::check(Native::ffi()->awz_einvoice_envelope_check_rule_packs(
+                Native::text($envelopeJson),
+                $data,
+                strlen($payload),
+                Native::text($contentJson),
+                Native::text($language),
+                Native::text($rulePacksJson),
+                Native::text($pins),
+                Native::text($date),
+                \FFI::addr($text),
+                \FFI::addr($length),
+            ));
+        }
 
         return Native::take($text, $length);
     }

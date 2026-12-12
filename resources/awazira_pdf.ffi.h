@@ -755,10 +755,14 @@ awz_status awz_license_import_replacement(const char* app_id, const uint8_t* lic
 awz_status awz_einvoice_national_write(const char* format, const char* invoice_json, const char* options_json, uint8_t** out_xml, size_t* out_xml_length, char** out_report, size_t* out_report_length);
 awz_status awz_einvoice_national_read(const char* format, const uint8_t* data, size_t length, char** out_json, size_t* out_length);
 awz_status awz_payment_code(const char* operation, const char* request_json, const uint8_t* data, size_t data_length, char** out_json, size_t* out_length);
+awz_status awz_ksef_signing_input(const char* request_json, const uint8_t* data, size_t data_length, uint8_t** out_input, size_t* out_input_length);
+awz_status awz_ksef_certificate_url(const char* request_json, const uint8_t* data, size_t data_length, const uint8_t* signature, size_t signature_length, char** out_json, size_t* out_length);
 awz_status awz_einvoice_envelope_create(const uint8_t* payload, size_t length, const char* country_c1, char** out_json, size_t* out_length);
 awz_status awz_einvoice_envelope_write(const char* envelope_json, const uint8_t* payload, size_t length, const char* content_json, uint8_t** out_xml, size_t* out_length);
 awz_status awz_einvoice_envelope_read(const uint8_t* xml, size_t length, const char* language, char** out_json, size_t* out_length);
 awz_status awz_einvoice_envelope_check(const char* envelope_json, const uint8_t* payload, size_t length, const char* content_json, const char* language, char** out_json, size_t* out_length);
+awz_status awz_einvoice_envelope_read_rule_packs(const uint8_t* xml, size_t length, const char* language, const char* rule_packs_json, const char* pins, const char* date, char** out_json, size_t* out_length);
+awz_status awz_einvoice_envelope_check_rule_packs(const char* envelope_json, const uint8_t* payload, size_t length, const char* content_json, const char* language, const char* rule_packs_json, const char* pins, const char* date, char** out_json, size_t* out_length);
 awz_status awz_einvoice_participant_check(const char* id, const char* language, char** out_json, size_t* out_length);
 awz_status awz_render_with_options(const char* axt, const char* json, const char* culture, const awz_template_options* options, uint8_t** out_pdf, size_t* out_length);
 awz_status awz_template_parse(const char* axt, awz_template** out_template);
